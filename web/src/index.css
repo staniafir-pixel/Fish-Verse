@@ -1,0 +1,188 @@
+/* =========================================================
+   AQUAVI — GLOBAL THEME
+   Palette aquarium (diambil dari design mockup):
+   gelap navy di atas -> biru laut terang di tengah,
+   aksen cyan terang, aksen emas, teks putih kebiruan.
+   Ubah warna/font cukup dari variabel di bawah ini.
+   ========================================================= */
+
+:root {
+  /* ---- Font (PLACEHOLDER, ganti saat finishing) ---- */
+  --font-heading: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-body: "Raleway", system-ui, -apple-system, sans-serif;
+
+  /* ---- Background laut (palette referensi AquaVista) ---- */
+  --bg-deep: #020d1f;       /* --deep */
+  --bg-ocean-top: #041830;  /* --ocean */
+  --bg-ocean-mid: #062a4a;  /* --mid */
+  --bg-ocean-glow: #0a4a7c; /* --surface */
+  --seabed: #021018;
+
+  /* ---- Aksen biru-cyan ---- */
+  --cyan: #1a8fbf;          /* --glow */
+  --cyan-strong: #0a4a7c;   /* --surface */
+  --cyan-bright: #4dc8e8;   /* --light */
+  --cyan-glow: #a8e6f7;     /* --foam */
+
+  /* ---- Aksen emas ---- */
+  --gold: #f0c040;
+
+  /* ---- Teks ---- */
+  --text: #e8f6ff;          /* --white */
+  --text-soft: rgba(232, 246, 255, 0.7);
+  --text-muted: rgba(232, 246, 255, 0.5);
+
+  /* ---- Permukaan / kartu ---- */
+  --surface: rgba(6, 42, 74, 0.5);
+  --surface-solid: #041830;
+  --border: rgba(77, 200, 232, 0.15);
+  --border-strong: rgba(77, 200, 232, 0.4);
+
+  /* ---- Lainnya ---- */
+  --radius: 16px;
+  --radius-pill: 999px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  --glow-cyan: 0 0 20px rgba(26, 143, 191, 0.5);
+  --max-width: 1200px;
+  --navbar-h: 84px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg-deep);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+/* ---- Helper layout ---- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0 auto 48px;
+}
+
+/* ---- Tombol ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 14px 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn-primary {
+  background: var(--cyan);
+  color: var(--bg-deep);
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(26, 143, 191, 0.7);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cyan-bright);
+  border: 1.5px solid var(--border-strong);
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  background: rgba(95, 208, 255, 0.08);
+  border-color: var(--cyan-bright);
+}
+
+/* ---- Kartu generik ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---- Badge pill ---- */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cyan-bright);
+  background: rgba(10, 26, 46, 0.4);
+}
+
+/* ---- Utility teks glow ---- */
+.text-glow {
+  color: var(--cyan-glow);
+  text-shadow: 0 0 24px rgba(95, 208, 255, 0.55);
+}
+
+.text-gold {
+  color: var(--gold);
+}

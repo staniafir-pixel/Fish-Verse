@@ -1,0 +1,159 @@
+/* Background laut animasi — fixed di belakang seluruh konten.
+   Fish, rays & bubbles diadaptasi dari referensi AquaVista main.js. */
+
+.ocean {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ocean-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #020d1f 0%,
+    #041830 30%,
+    #062a4a 60%,
+    #083a65 80%,
+    #0a4a7c 100%
+  );
+}
+
+/* ── Light rays menyudut ── */
+.rays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ray {
+  position: absolute;
+  top: -8%;
+  width: 3px;
+  height: 80%;
+  background: linear-gradient(180deg, rgba(168, 230, 247, 0.22) 0%, transparent 100%);
+  transform-origin: top center;
+  transform: rotate(var(--ray-angle, 0deg));
+  filter: blur(1px);
+  opacity: 0.18;
+  animation: rayShimmer var(--ray-duration, 8s) ease-in-out infinite;
+  animation-delay: var(--ray-delay, 0s);
+}
+
+@keyframes rayShimmer {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Gelembung ── */
+.bubble {
+  position: absolute;
+  bottom: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(168, 230, 247, 0.12));
+  border: 1px solid rgba(168, 230, 247, 0.25);
+  opacity: 0;
+  animation: bubbleRise var(--bubble-duration, 10s) linear infinite;
+  animation-delay: var(--bubble-delay, 0s);
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  50% { transform: translateY(-48vh) translateX(14px); opacity: 0.4; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-96vh) translateX(-8px); opacity: 0; }
+}
+
+/* ── Ikan ── */
+.fish-container {
+  position: absolute;
+  inset: 0;
+}
+
+.fish {
+  position: absolute;
+  left: -160px;
+  will-change: transform;
+  animation: swim var(--swim-duration, 20s) linear infinite;
+  animation-delay: var(--swim-delay, 0s);
+}
+
+.fish.reverse {
+  left: auto;
+  right: -160px;
+  animation-name: swimReverse;
+}
+
+/* Gambar ikan menghadap KIRI secara default.
+   - Gerak ke kanan  -> dibalik (scaleX -1) supaya menghadap kanan = MAJU.
+   - Gerak ke kiri    -> tanpa balik (sudah menghadap kiri) = MAJU. */
+@keyframes swim {
+  0% { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(calc(100vw + 320px)) scaleX(-1); }
+}
+
+@keyframes swimReverse {
+  0% { transform: translateX(0) scaleX(1); }
+  100% { transform: translateX(calc(-100vw - 320px)) scaleX(1); }
+}
+
+.fish-body {
+  animation: fishBob 3s ease-in-out infinite;
+}
+
+.fish-body svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes fishBob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+/* ── Coral & dasar laut ── */
+.coral {
+  position: absolute;
+  bottom: 45px;
+}
+
+.coral svg { display: block; }
+
+.seabed {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(180deg, transparent 0%, #031220 100%);
+}
+
+.seabed-detail {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 60px;
+  background: #021018;
+  clip-path: polygon(
+    0% 80%, 3% 60%, 6% 75%, 10% 50%, 14% 70%, 18% 40%, 22% 65%, 28% 35%,
+    32% 60%, 38% 30%, 42% 55%, 48% 25%, 52% 50%, 58% 20%, 62% 45%, 68% 15%,
+    72% 40%, 78% 20%, 82% 42%, 88% 18%, 92% 38%, 96% 22%, 100% 35%,
+    100% 100%, 0% 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fish, .bubble, .fish-body, .ray {
+    animation: none !important;
+  }
+  .fish.reverse { right: 14%; left: auto; }
+  .fish:not(.reverse) { left: 10%; }
+}

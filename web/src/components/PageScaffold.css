@@ -1,0 +1,77 @@
+.page-scaffold {
+  padding-top: calc(var(--navbar-h) + 40px);
+  min-height: 80vh;
+}
+
+.page-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--text);
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+}
+
+.scaffold-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.scaffold-info {
+  padding: 30px;
+}
+
+.scaffold-info h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--cyan-bright);
+  margin-bottom: 18px;
+}
+
+.scaffold-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.scaffold-list li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--text-soft);
+}
+
+.scaffold-list li::before {
+  content: "🐟";
+  position: absolute;
+  left: 0;
+  font-size: 0.85rem;
+}
+
+.scaffold-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  .scaffold-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,84 @@
+.detect-page {
+  padding-top: calc(var(--navbar-h) + 40px);
+  min-height: 80vh;
+}
+.detect-container { max-width: 640px; }
+
+.detect-page .page-head {
+  text-align: center;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.detect-page .page-title { font-size: clamp(1.8rem, 4.5vw, 2.7rem); color: var(--text); }
+.detect-page .page-subtitle { color: var(--text-muted); }
+
+.upload-zone {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: rgba(6, 42, 74, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.upload-zone:hover, .upload-zone.drag {
+  border-color: var(--cyan-bright);
+  background: rgba(77, 200, 232, 0.08);
+}
+
+.upload-icon { font-size: 3rem; margin-bottom: 0.6rem; }
+.upload-title { font-family: var(--font-heading); font-size: 1.05rem; color: var(--text); }
+.upload-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+.upload-preview {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 12px;
+  margin: 0 auto;
+}
+
+.detect-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* ---- Hasil ---- */
+.result-box { margin-top: 20px; padding: 22px; }
+
+.mock-note {
+  background: rgba(240, 192, 64, 0.1);
+  border: 1px solid rgba(240, 192, 64, 0.35);
+  color: var(--gold);
+  font-size: 0.8rem;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+.mock-note code { background: rgba(0,0,0,0.3); padding: 1px 5px; border-radius: 4px; }
+
+.result-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.result-icon { font-size: 2.2rem; }
+.result-name { font-size: 1.3rem; color: var(--cyan-bright); }
+.result-latin { font-size: 0.8rem; color: var(--cyan); font-style: italic; }
+
+.conf-wrap { margin-bottom: 18px; }
+.conf-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
+.conf-bar { height: 7px; background: rgba(77, 200, 232, 0.12); border-radius: 4px; overflow: hidden; }
+.conf-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--cyan-bright)); border-radius: 4px; transition: width 0.8s ease; }
+
+.facts { display: flex; flex-direction: column; }
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+.fact:last-child { border-bottom: none; }
+.fact-k { color: var(--text-muted); }
+.fact-v { color: var(--text); text-align: right; }
